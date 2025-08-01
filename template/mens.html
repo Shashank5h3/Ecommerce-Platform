@@ -1,0 +1,379 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block hello %}
+    <section id="shop" class="py-16 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-2 playfair-display text-gray-800">Men's Fashion</h2>
+            <p class="text-center text-gray-600 mb-12">Check out our handpicked selection of must-have items.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">
+                        <img src="{% static 'img/CasualMen.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Regular Fit Shirt for Men</h3>
+                        <p class="text-gray-600 mb-1">Category: men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$79.99</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(125 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/Shirt.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Casual Shirt for Men</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$210</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(200 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/Shirt2.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Men's Stylish Solid Satin Casual</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$250</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(300 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/SHirt3.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Men's Regular Fit Casual Shirt </h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$155</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(198 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/pant1.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Reguler Fit Cotton Cargo Pants for Men</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$99.50</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(98 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/pant2.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Regular Trouser Loose Fit </h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$90</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(100 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/pant3.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Men's Loose Mid Rise Jeans</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$190</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(250 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/pant4.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Men Cargo Pants Cotton</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$80</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(160 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/titan1.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Titan Karishma Analog Black Dial Men's Watch </h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$80</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/watch2.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Fastrack Astor FR2 Pro 1.43" AMOLED Stainless Steel Smart Watch with SpO2, Heart Rate, BT Calling, Adaptive AOD, Functional Crown, AI Voice Assistant – Smartwatch for Stylish Professionals (Black)</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$200</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/watch3.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Fastrack Bold Analog White Dial Men's Watch</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$250</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/watch4.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Casio Enticer Analog White Dial Men's Watch</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$300</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150+ reviews)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/shoe1.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Woodland Men's Leather Sneaker Shoes</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$60</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(165 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/shoe2.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Skechers Men Terrenex Sneakers</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$100</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(165 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/shoe3.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Puma Men Dazzler Sneaker</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$80</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/shoe4.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">U.S. POLO ASSN. Men Lace Up Sneaker Shoes</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$150</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(150 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+{% endblock %}

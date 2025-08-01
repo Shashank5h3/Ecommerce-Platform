@@ -1,0 +1,509 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block bye %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Crop Sweater</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .size-btn.selected {
+            background-color: #f59e0b;
+            color: white;
+        }
+        .notification {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .notification.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Breadcrumbs -->
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center text-sm text-gray-600">
+            <a href="#" class="hover:text-amber-600 transition">Home</a>
+            <span class="mx-2">/</span>
+            <a href="#" class="hover:text-amber-600 transition">Women's Fashion</a>
+            <span class="mx-2">/</span>
+            <span class="text-amber-600">Crop Sweater</span>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Product Image -->
+            <div class="md:w-1/2">
+                <div class="mb-4">
+                    <img id="mainImage" src="{% static 'img/iphone.jpg' %}" alt="Crop Sweater" class="w-full h-auto rounded-lg shadow-md">
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="md:w-1/2">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Fancy Plain & Solid Designer Dress</h1>
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-gray-600">(210 reviews)</span>
+                </div>
+                <p class="text-3xl font-bold text-amber-600 mb-6">$110.00</p>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Description</h3>
+                    <p class="text-gray-600 mb-4">
+                        This stylish crop sweater is perfect for casual outings and special occasions alike. Made from premium materials, it offers both comfort and durability while keeping you warm and fashionable.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        The unique design features a modern cut that flatters your figure, with ribbed cuffs and hem for a snug fit. The soft fabric feels luxurious against your skin and maintains its shape even after multiple washes.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-600 mb-4">
+                        <li>80% Cotton, 20% Polyester</li>
+                        <li>Machine washable</li>
+                        <li>Imported</li>
+                        <li>Model is 5'9" and wearing size S</li>
+                    </ul>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Color</h3>
+                    <div class="flex space-x-3">
+                        <button class="w-8 h-8 rounded-full bg-amber-500 border-2 border-amber-600 focus:outline-none"></button>
+                        <button class="w-8 h-8 rounded-full bg-gray-300 border-2 border-transparent hover:border-gray-400 focus:outline-none"></button>
+                        <button class="w-8 h-8 rounded-full bg-blue-500 border-2 border-transparent hover:border-blue-600 focus:outline-none"></button>
+                        <button class="w-8 h-8 rounded-full bg-red-500 border-2 border-transparent hover:border-red-600 focus:outline-none"></button>
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Size</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="size-btn px-4 py-2 border border-gray-300 rounded-md hover:border-amber-500 focus:outline-none" onclick="selectSize(this)">XS</button>
+                        <button class="size-btn px-4 py-2 border border-gray-300 rounded-md hover:border-amber-500 focus:outline-none" onclick="selectSize(this)">S</button>
+                        <button class="size-btn selected px-4 py-2 border border-gray-300 rounded-md hover:border-amber-500 focus:outline-none" onclick="selectSize(this)">M</button>
+                        <button class="size-btn px-4 py-2 border border-gray-300 rounded-md hover:border-amber-500 focus:outline-none" onclick="selectSize(this)">L</button>
+                        <button class="size-btn px-4 py-2 border border-gray-300 rounded-md hover:border-amber-500 focus:outline-none" onclick="selectSize(this)">XL</button>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Quantity</h3>
+                    <div class="flex items-center">
+                        <button id="decreaseBtn" class="px-3 py-1 bg-gray-200 rounded-l-md hover:bg-gray-300 focus:outline-none">-</button>
+                        <input type="number" id="quantity" value="1" min="1" class="w-16 py-1 text-center border-t border-b border-gray-300 focus:outline-none">
+                        <button id="increaseBtn" class="px-3 py-1 bg-gray-200 rounded-r-md hover:bg-gray-300 focus:outline-none">+</button>
+                    </div>
+                </div>
+
+                <!-- Add to Cart Button -->
+                <div class="flex space-x-4">
+                    <button id="addToCartBtn" class="flex-1 bg-amber-500 text-white py-3 px-6 rounded-md hover:bg-amber-600 transition duration-300 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                    </button>
+                    <button class="w-12 h-12 bg-gray-100 rounded-md flex items-center justify-center hover:bg-gray-200 transition duration-300">
+                        <i class="far fa-heart text-gray-600"></i>
+                    </button>
+                </div>
+
+                <!-- Shipping Info -->
+                <div class="mt-8 border-t border-gray-200 pt-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-truck text-amber-600 text-xl mr-3"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Free Shipping</h4>
+                            <p class="text-sm text-gray-600">On orders over $50</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-undo text-amber-600 text-xl mr-3"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Easy Returns</h4>
+                            <p class="text-sm text-gray-600">30-day return policy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details Tabs -->
+        <div class="mt-16">
+            <div class="border-b border-gray-200">
+                <div class="flex flex-wrap -mb-px">
+                    <button class="tab-btn inline-block p-4 border-b-2 border-amber-600 text-amber-600 font-medium" data-tab="details">Details</button>
+                    <button class="tab-btn inline-block p-4 border-b-2 border-transparent hover:text-amber-600 font-medium" data-tab="reviews">Reviews (210)</button>
+                    <button class="tab-btn inline-block p-4 border-b-2 border-transparent hover:text-amber-600 font-medium" data-tab="shipping">Shipping & Returns</button>
+                </div>
+            </div>
+            <div class="py-6">
+                <div id="details" class="tab-content block">
+                    <h3 class="text-xl font-semibold mb-4">Product Details</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="mb-4">This premium crop sweater is designed for the modern woman who values both style and comfort. The cropped length is perfect for high-waisted bottoms, creating a balanced and flattering silhouette.</p>
+                            <p class="mb-4">The ribbed texture adds visual interest while providing a snug, comfortable fit that moves with you throughout the day. The medium-weight fabric makes this sweater perfect for transitional seasons or layering during colder months.</p>
+                            <h4 class="font-semibold mb-2">Features:</h4>
+                            <ul class="list-disc list-inside mb-4">
+                                <li>Cropped length with ribbed hem</li>
+                                <li>Crew neckline</li>
+                                <li>Long sleeves with ribbed cuffs</li>
+                                <li>Medium weight knit fabric</li>
+                                <li>Relaxed fit through body</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Material & Care:</h4>
+                            <ul class="list-disc list-inside mb-4">
+                                <li>80% Cotton, 20% Polyester</li>
+                                <li>Machine wash cold with like colors</li>
+                                <li>Tumble dry low</li>
+                                <li>Do not bleach</li>
+                                <li>Iron on low if needed</li>
+                            </ul>
+                            <h4 class="font-semibold mb-2">Sizing:</h4>
+                            <p class="mb-2">Model is 5'9" and wearing size S</p>
+                            <p>This style runs true to size. For a more oversized fit, we recommend sizing up.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="reviews" class="tab-content hidden">
+                    <h3 class="text-xl font-semibold mb-4">Customer Reviews</h3>
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-600">Based on 210 reviews</span>
+                        </div>
+                        <div class="space-y-6">
+                            <!-- Review 1 -->
+                            <div class="border-b border-gray-200 pb-6">
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400 mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <h4 class="font-semibold">Perfect fit!</h4>
+                                </div>
+                                <p class="text-gray-600 mb-2">This sweater is exactly what I was looking for! The material is soft and comfortable, and the fit is perfect. I've received so many compliments!</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>Sarah T.</span>
+                                    <span class="mx-2">•</span>
+                                    <span>Verified Purchase</span>
+                                    <span class="mx-2">•</span>
+                                    <span>2 weeks ago</span>
+                                </div>
+                            </div>
+                            <!-- Review 2 -->
+                            <div class="border-b border-gray-200 pb-6">
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400 mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <h4 class="font-semibold">Great quality but runs small</h4>
+                                </div>
+                                <p class="text-gray-600 mb-2">I love the quality of this sweater, but I found it runs a bit small. I would recommend sizing up if you prefer a looser fit.</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>Michael P.</span>
+                                    <span class="mx-2">•</span>
+                                    <span>Verified Purchase</span>
+                                    <span class="mx-2">•</span>
+                                    <span>1 month ago</span>
+                                </div>
+                            </div>
+                            <!-- Review 3 -->
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400 mr-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <h4 class="font-semibold">My new favorite!</h4>
+                                </div>
+                                <p class="text-gray-600 mb-2">This crop sweater is now my go-to for both casual and dressed-up occasions. The amber color is gorgeous and exactly as pictured. Highly recommend!</p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>Jessica L.</span>
+                                    <span class="mx-2">•</span>
+                                    <span>Verified Purchase</span>
+                                    <span class="mx-2">•</span>
+                                    <span>3 weeks ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-amber-600 font-medium hover:text-amber-700">Load more reviews</button>
+                </div>
+                <div id="shipping" class="tab-content hidden">
+                    <h3 class="text-xl font-semibold mb-4">Shipping & Returns</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold mb-2">Shipping Policy</h4>
+                            <ul class="list-disc list-inside mb-4 text-gray-600 space-y-2">
+                                <li>Free standard shipping on orders over $50</li>
+                                <li>Standard shipping (5-7 business days): $4.99</li>
+                                <li>Express shipping (2-3 business days): $9.99</li>
+                                <li>Next-day shipping (1 business day): $14.99</li>
+                                <li>International shipping available to select countries</li>
+                            </ul>
+                            <p class="text-gray-600">All orders are processed within 1-2 business days after payment confirmation. You will receive a shipping confirmation email with tracking information once your order has been shipped.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Return Policy</h4>
+                            <ul class="list-disc list-inside mb-4 text-gray-600 space-y-2">
+                                <li>Easy 30-day returns for unworn items</li>
+                                <li>Items must be in original condition with tags attached</li>
+                                <li>Free returns for US customers</li>
+                                <li>International customers are responsible for return shipping costs</li>
+                            </ul>
+                            <p class="text-gray-600">To initiate a return, please contact our customer service team or visit your account page. Once your return is received and inspected, a refund will be processed to your original payment method within 5-7 business days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">You May Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Related Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">  
+                        <img src="{% static 'img/w1.jpg' %}" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <button class="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">   
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-1">Soft Leather Jacket</h3>
+                        <p class="text-gray-600 mb-1">Women's Fashion</p>
+                        <p class="text-xl font-bold text-amber-600 mb-2">$79.99</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(98)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">  
+                        <img src="{% static 'img/w2.jpg' %}" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <button class="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">   
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-1">Fancy Plain & Solid Designer Dress</h3>
+                        <p class="text-gray-600 mb-1">Women's Fashion</p>
+                        <p class="text-xl font-bold text-amber-600 mb-2">$110</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(156)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">  
+                        <img src="{% static 'img/w3.jpg' %}" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <button class="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">   
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-1">Femvy Designer Georgette Solid Gown for Women</h3>
+                        <p class="text-gray-600 mb-1">Women's Fashion</p>
+                        <p class="text-xl font-bold text-amber-600 mb-2">$210</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(87)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">  
+                        <img src="{% static 'img/w4.jpg' %}" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <button class="bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">   
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-1">Midi Dress</h3>
+                        <p class="text-gray-600 mb-1">Women's Fashion</p>
+                        <p class="text-xl font-bold text-amber-600 mb-2">$100</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(124)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">FashionStore</h3>
+                    <p class="text-gray-400 mb-4">Your destination for trendy and affordable fashion.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Women's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Men's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Accessories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Enter your email" class="px-4 py-2 w-full rounded-l-md focus:outline-none text-gray-800">
+                        <button class="bg-amber-500 hover:bg-amber-600 px-4 py-2 rounded-r-md transition duration-300">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 FashionStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Size selection
+        function selectSize(button) {
+            const sizeButtons = document.querySelectorAll('.size-btn');
+            sizeButtons.forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+        }
+
+        // Quantity controls
+        const quantityInput = document.getElementById('quantity');
+        document.getElementById('decreaseBtn').addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        });
+
+        document.getElementById('increaseBtn').addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            quantityInput.value = currentValue + 1;
+        });
+
+        // Add to cart functionality
+        document.getElementById('addToCartBtn').addEventListener('click', () => {
+            const size = document.querySelector('.size-btn.selected').textContent;
+            const quantity = document.getElementById('quantity').value;
+            
+            // Show notification
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        });
+
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active tab button
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('border-amber-600', 'text-amber-600');
+                    btn.classList.add('border-transparent');
+                });
+                button.classList.add('border-amber-600', 'text-amber-600');
+                button.classList.remove('border-transparent');
+                
+                // Show selected tab content
+                const tabId = button.getAttribute('data-tab');
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'968511114740af19',t:'MTc1NDA0ODQ4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+{% endblock %}
+

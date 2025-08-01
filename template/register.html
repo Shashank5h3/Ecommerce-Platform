@@ -1,0 +1,267 @@
+{% extends 'header.html' %}
+{% block hello %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Shashank Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-container {
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+        }
+        .image-side {
+            background-image: url('https://via.placeholder.com/800x1200/f8a100/ffffff?text=Fashion+Store');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="flex flex-col md:flex-row h-screen">
+        <!-- Image Side -->
+        <div class="hidden md:block md:w-1/2 image-side">
+            <div class="flex flex-col justify-end h-full p-12 bg-gradient-to-t from-black/70 to-transparent">
+                <h2 class="text-white text-4xl font-bold mb-4">Welcome Back</h2>
+                <p class="text-white/80 text-xl">Sign in to access your account and explore our latest collections.</p>
+            </div>
+        </div>
+        
+        <!-- Form Side -->
+        <div class="w-full md:w-1/2 form-container flex items-center justify-center p-6">
+            <div class="w-full max-w-md">
+                <!-- Logo -->
+                <div class="text-center mb-10">
+                    <h1 class="text-3xl font-bold text-amber-600">Shashank Store</h1>
+                    <p class="text-gray-600 mt-2">Your style destination</p>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="form-transition bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Sign In</h2>
+                    
+                    <form>
+                        <!-- Email Input -->
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="email" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Input -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="password" class="block text-gray-700 text-sm font-medium">Password</label>
+                                <a href="#" class="text-sm text-amber-600 hover:text-amber-800">Forgot password?</a>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="password" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="••••••••" required>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" id="togglePassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Remember Me -->
+                        <div class="flex items-center mb-6">
+                            <input type="checkbox" id="remember" class="h-4 w-4 text-amber-600 focus:ring-amber-500 border-gray-300 rounded">
+                            <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                        </div>
+                        
+                        <!-- Login Button -->
+                        <button type="submit" class="w-full bg-amber-600 text-white py-2 px-4 rounded-md hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition duration-300">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <!-- Social Login -->
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button type="button" class="flex justify-center items-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">
+                                <i class="fab fa-google text-red-600 mr-2"></i>
+                                <span class="text-sm font-medium text-gray-700">Google</span>
+                            </button>
+                            <button type="button" class="flex justify-center items-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">
+                                <i class="fab fa-facebook text-blue-600 mr-2"></i>
+                                <span class="text-sm font-medium text-gray-700">Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Register Link -->
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600">
+                            Don't have an account? 
+                            <a href="#" id="registerLink" class="font-medium text-amber-600 hover:text-amber-800">Register here</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Registration Form (Hidden by Default) -->
+                <div id="registerForm" class="form-transition bg-white rounded-lg shadow-lg p-8 hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Create Account</h2>
+                    
+                    <form>
+                        <!-- Full Name Input -->
+                        <div class="mb-6">
+                            <label for="fullName" class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input type="text" id="fullName" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Email Input -->
+                        <div class="mb-6">
+                            <label for="registerEmail" class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="registerEmail" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Input -->
+                        <div class="mb-6">
+                            <label for="registerPassword" class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="registerPassword" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="••••••••" required>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" id="toggleRegisterPassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Password must be at least 8 characters long</p>
+                        </div>
+                        
+                        <!-- Confirm Password Input -->
+                        <div class="mb-6">
+                            <label for="confirmPassword" class="block text-gray-700 text-sm font-medium mb-2">Confirm Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="confirmPassword" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="flex items-center mb-6">
+                            <input type="checkbox" id="terms" class="h-4 w-4 text-amber-600 focus:ring-amber-500 border-gray-300 rounded" required>
+                            <label for="terms" class="ml-2 block text-sm text-gray-700">
+                                I agree to the <a href="#" class="text-amber-600 hover:text-amber-800">Terms of Service</a> and <a href="#" class="text-amber-600 hover:text-amber-800">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <!-- Register Button -->
+                        <button type="submit" class="w-full bg-amber-600 text-white py-2 px-4 rounded-md hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition duration-300">
+                            Create Account
+                        </button>
+                    </form>
+                    
+                    <!-- Login Link -->
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600">
+                            Already have an account? 
+                            <a href="#" id="loginLink" class="font-medium text-amber-600 hover:text-amber-800">Sign in</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        document.getElementById('toggleRegisterPassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('registerPassword');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Toggle between login and registration forms
+        document.getElementById('registerLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        });
+        
+        document.getElementById('loginLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        });
+        
+        // Form submission (prevent default for demo)
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formType = this.closest('div').id;
+                if (formType === 'loginForm') {
+                    alert('Login successful! Redirecting to dashboard...');
+                } else {
+                    alert('Registration successful! Please check your email to verify your account.');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96854fb4469885e4',t:'MTc1NDA1MTA1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+{% endblock %}

@@ -1,0 +1,432 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Store - Your Fashion Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1920x1080/E2E8F0/4A5568?text=Stylish+Fashion+Banner');
+            background-size: cover;
+            background-position: center;
+        }
+        .playfair-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .product-card:hover .add-to-cart-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .add-to-cart-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #F59E0B; /* Amber-500 */
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #F59E0B; /* Amber-500 */
+        }
+        .icon-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #EF4444; /* Red-500 */
+            color: white;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B; /* Amber-500 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706; /* Amber-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold playfair-display text-amber-600">Shashank Store</a>
+
+            <div class="hidden lg:flex space-x-8 items-center">
+                <a href="{% url 'base' %}" class="nav-link text-gray-700 font-medium">Home</a>
+                <a href="#shop" class="nav-link text-gray-700 font-medium">Shop</a>
+                <a href="#categories" class="nav-link text-gray-700 font-medium">Categories</a>
+                <a href="#new-arrivals" class="nav-link text-gray-700 font-medium">New Arrivals</a>
+                <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <button aria-label="Search" class="text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-search fa-lg"></i>
+                </button>
+                <a href="{% url 'register' %}" aria-label="User Account" class="text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-user fa-lg"></i>
+                </a>
+                <a href="#" aria-label="Shopping Cart" class="text-gray-600 hover:text-amber-600 transition duration-300 relative">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span class="icon-badge">3</span>
+                </a>
+                <button id="mobileMenuButton" class="lg:hidden text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobileMenu" class="lg:hidden hidden bg-white shadow-lg absolute top-full left-0 right-0 z-40">
+            <a href="#" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Home</a>
+            <a href="#shop" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Shop</a>
+            <a href="#categories" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Categories</a>
+            <a href="#new-arrivals" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">New Arrivals</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <section class="hero-bg h-[calc(100vh-80px)] flex items-center justify-center text-white text-center px-4">
+        <div class="bg-black bg-opacity-50 p-8 md:p-12 rounded-lg">
+            <h1 class="text-4xl md:text-6xl font-bold playfair-display mb-4">Discover Your Style</h1>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Explore our curated collection of the latest trends and timeless classics. Quality fashion for every occasion.</p>
+            <a href="#shop" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-md hover:shadow-lg transform hover:scale-105">
+                Shop Now <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="shop" class="py-16 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-2 playfair-display text-gray-800">Featured Products</h2>
+            <p class="text-center text-gray-600 mb-12">Check out our handpicked selection of must-have items.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">
+                        <img src="{% static 'img/w1.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                        <div>
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                            <a href="{% url 'desc' %}">More</a>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Dress</h3>
+                        <p class="text-gray-600 mb-1">Category: Women's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$79.99</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(125 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                     <div class="relative">
+                        <img src="{% static 'img/1.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                        <div>
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                            <a href="{% url 'desc' %}">More</a>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">T-Shirt For Men</h3>
+                        <p class="text-gray-600 mb-1">Category: Men's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$99.50</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(98 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">  
+                        <img src="{% static 'img/w2.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <button  class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">   
+                            <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                        <div>
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                            <a href="{% url 'desc' %}">More</a>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Dress</h3>
+                        <p class="text-gray-600 mb-1">Category: Women's Fashion </p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$120.00</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(210 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">
+                        <img src="{% static 'img/w3.jpg' %}" class="w-full h-100 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                        <div>
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                            <a href="{% url 'desc' %}">More</a>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Dress</h3>
+                        <p class="text-gray-600 mb-1">Category: Women's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$299.99</p>
+                         <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(75 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="{% url 'allproducts' %}" class="bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-md hover:shadow-lg">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-2 playfair-display text-gray-800">Shop by Category</h2>
+            <p class="text-center text-gray-600 mb-12">Explore our diverse range of product categories.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <a href="{% url 'womens' %}" class="relative rounded-lg overflow-hidden group h-64 shadow-lg">
+                    <img src="https://placehold.co/600x400/FECACA/991B1B?text=Women's+Fashion" alt="Women's Fashion" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-semibold playfair-display">Women's Fashion</h3>
+                    </div>
+                </a>
+                <a href="{% url 'mens' %}" class="relative rounded-lg overflow-hidden group h-64 shadow-lg">
+                    <img src="https://placehold.co/600x400/A5B4FC/312E81?text=Men's+Apparel" alt="Men's Apparel" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-semibold playfair-display">Men's Fashion</h3>
+                    </div>
+                </a>
+                <a href="{% url 'accessories' %}" class="relative rounded-lg overflow-hidden group h-64 shadow-lg">
+                    <img src="https://placehold.co/600x400/FDE68A/713F12?text=Accessories" alt="Accessories" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-semibold playfair-display">Accessories</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="new-arrivals" class="py-16 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-2 playfair-display text-gray-800">New Arrivals</h2>
+            <p class="text-center text-gray-600 mb-12">Be the first to own our latest styles.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                 <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">
+                        <img src="{% static 'img/techbag.jpg' %}" alt="New Product 1" class="w-full h-72 object-cover">
+                         <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Modern Tech Backpack</h3>
+                        <p class="text-gray-600 mb-1">Category: Bags</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$65.00</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(New)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 group">
+                    <div class="relative">
+                        <img src="{% static 'img/w4.jpg' %}" alt="New Product 2" class="w-full h-72 object-cover">
+                         <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="add-to-cart-btn bg-amber-500 text-white py-2 px-4 rounded-md hover:bg-amber-600 transition duration-300">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Midi Dress</h3>
+                        <p class="text-gray-600 mb-1">Category: Women's Fashion</p>
+                        <p class="text-2xl font-bold text-amber-600 mb-3">$100</p>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-gray-500 text-sm ml-2">(New)</span>
+                        </div>
+                    </div>
+                </div>
+                 </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-amber-500 text-white">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4 playfair-display">Stay Updated!</h2>
+            <p class="text-lg mb-8 max-w-xl mx-auto">Subscribe to our newsletter for the latest collections, exclusive offers, and style tips.</p>
+            <form class="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Enter your email address" class="flex-grow p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-amber-700 focus:outline-none shadow-md" required>
+                <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-800 text-gray-300 py-12">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4 playfair-display">Shashank Store</h4>
+                    <p class="text-sm leading-relaxed">Your ultimate destination for discovering unique styles and expressing your individuality through fashion. We believe in quality, style, and exceptional customer service.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4 playfair-display">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-amber-400 transition duration-300 text-sm">About Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition duration-300 text-sm">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition duration-300 text-sm">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition duration-300 text-sm">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition duration-300 text-sm">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4 playfair-display">Contact Us</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-map-marker-alt mr-2 text-amber-400"></i>Jubilee Hills Hyderabad</li>
+                        <li><i class="fas fa-phone-alt mr-2 text-amber-400"></i>+91 1234567890</li>
+                        <li><i class="fas fa-envelope mr-2 text-amber-400"></i>support@store.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4 playfair-display">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" aria-label="Facebook" class="text-gray-300 hover:text-amber-400 transition duration-300"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" aria-label="Instagram" class="text-gray-300 hover:text-amber-400 transition duration-300"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" aria-label="Twitter" class="text-gray-300 hover:text-amber-400 transition duration-300"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" aria-label="Pinterest" class="text-gray-300 hover:text-amber-400 transition duration-300"><i class="fab fa-pinterest fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; <span id="currentYear"></span> Shashank Store. All Rights Reserved. Designed with <i class="fas fa-heart text-amber-500"></i>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Set current year in footer
+        const currentYearSpan = document.getElementById('currentYear');
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

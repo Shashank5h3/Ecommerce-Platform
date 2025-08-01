@@ -1,0 +1,129 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Store - Your Fashion Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1920x1080/E2E8F0/4A5568?text=Stylish+Fashion+Banner');
+            background-size: cover;
+            background-position: center;
+        }
+        .playfair-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .product-card:hover .add-to-cart-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .add-to-cart-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #F59E0B; /* Amber-500 */
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #F59E0B; /* Amber-500 */
+        }
+        .icon-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: #EF4444; /* Red-500 */
+            color: white;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B; /* Amber-500 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706; /* Amber-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-8 py-4 flex justify-between items-center">
+            <a href="{% url 'base' %}" class="text-3xl font-bold playfair-display text-amber-600">Shashank Store</a>
+
+            <div class="hidden lg:flex space-x-8 items-center">
+                <a href="{% url 'base' %}" class="nav-link text-gray-700 font-medium">Home</a>
+                <a href="#shop" class="nav-link text-gray-700 font-medium">Shop</a>
+                <a href="#categories" class="nav-link text-gray-700 font-medium">Categories</a>
+                <a href="#new-arrivals" class="nav-link text-gray-700 font-medium">New Arrivals</a>
+                <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <button aria-label="Search" class="text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-search fa-lg"></i>
+                </button>
+                <a href="#" aria-label="User Account" class="text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-user fa-lg"></i>
+                </a>
+                <a href="#" aria-label="Shopping Cart" class="text-gray-600 hover:text-amber-600 transition duration-300 relative">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span class="icon-badge">3</span>
+                </a>
+                <button id="mobileMenuButton" class="lg:hidden text-gray-600 hover:text-amber-600 transition duration-300">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobileMenu" class="lg:hidden hidden bg-white shadow-lg absolute top-full left-0 right-0 z-40">
+            <a href="{% url 'base' %}" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Home</a>
+            <a href="#shop" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Shop</a>
+            <a href="#categories" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Categories</a>
+            <a href="#new-arrivals" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">New Arrivals</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-700 hover:bg-amber-50 transition duration-300">Contact</a>
+        </div>
+    </header>
+    <main>
+        {% block hello %}
+        {% endblock %}
+        {% block bye %}
+        {% endblock %}
+    </main>
+</html>
+
